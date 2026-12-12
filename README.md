@@ -9,6 +9,8 @@
 
 ### Aesthetic YouTube Music Client
 
+**Created by [KITLNWZA](https://github.com/kitlnwza9999-hash)**
+
 <br/>
 
 [![Latest release](https://img.shields.io/github/v/release/kitlnwza9999-hash/JUKI-MUSIC?style=for-the-badge&labelColor=0d1117)](https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases)
@@ -17,20 +19,18 @@
 
 <br/>
 
-[**Download**](#download) · [**Features**](#features) · [**Contributing**](#contributing) · [**Credits**](#credits) · [**Disclaimer**](#disclaimer)
+[**Download**](#download) · [**Features**](#features) · [**Contributing**](#contributing) · [**Disclaimer**](#disclaimer) · [**License**](#license)
 
 </div>
 
 > [!IMPORTANT]
 > JUKI is not affiliated with, endorsed by, or connected to YouTube or Google in any way. Use it at your own discretion.
->
-> **Open Source Fork Notice (GPLv3):** JUKI is a modified fork based on [BitChord](https://github.com/kushagrasinghx/BitChord) by [@kushagrasinghx](https://github.com/kushagrasinghx) and contributors, licensed under the GNU General Public License v3.0.
 
 ---
 
 <div align="center">
 
-<img src="Banner.png" alt="BitChord banner" width="100%" />
+<img src="Banner.png" alt="JUKI MUSIC banner" width="100%" />
 
 <h1><a id="features"></a>Features</h1>
 
@@ -108,16 +108,6 @@ We welcome contributions to JUKI! Please review our [Contributing Guide](CONTRIB
 
 <div align="center">
 
-<h1><a id="credits"></a>Credits & Attribution</h1>
-
-JUKI is built upon the open-source [BitChord](https://github.com/kushagrasinghx/BitChord) project originally created by [@kushagrasinghx](https://github.com/kushagrasinghx) and its [contributors](MAINTAINERS.md#contributors).
-
-</div>
-
----
-
-<div align="center">
-
 <h1><a id="disclaimer"></a>Disclaimer & Legal Notice</h1>
 
 JUKI is an independent, community-driven third-party audio player and client. It is **not** associated with Google LLC, YouTube Music, Deezer, Telegram, or any of their parent companies.
@@ -135,6 +125,15 @@ JUKI is an independent, community-driven third-party audio player and client. It
 
 <h1><a id="license"></a>License</h1>
 
+**JUKI** — Created & maintained by **[KITLNWZA](https://github.com/kitlnwza9999-hash)**.  
 This project is licensed under the **GNU General Public License v3.0 (GPLv3)**. See the [LICENSE](LICENSE) file for details.
+
+<br/>
+
+<details>
+<summary><sub>Open Source Upstream Attribution (GPLv3)</sub></summary>
+<br/>
+<sub>This project is a modified open-source derivative based on <a href="https://github.com/kushagrasinghx/BitChord">BitChord</a> by <a href="https://github.com/kushagrasinghx">@kushagrasinghx</a> and its <a href="MAINTAINERS.md#contributors">contributors</a>, redistributed under the GNU General Public License v3.0.</sub>
+</details>
 
 </div>

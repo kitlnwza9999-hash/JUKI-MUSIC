@@ -4,8 +4,7 @@ This document lists the maintainers responsible for JUKI (forked from BitChord).
 
 | Maintainer | GitHub | Responsibilities |
 |---|---|---|
-| kitlnwza9999-hash | [@kitlnwza9999-hash](https://github.com/kitlnwza9999-hash) | JUKI fork maintainer, branding, and release management |
-| Kushagra Singh | [@kushagrasinghx](https://github.com/kushagrasinghx) | Original BitChord project creator and core architecture |
+| **KITLNWZA** | [@kitlnwza9999-hash](https://github.com/kitlnwza9999-hash) | JUKI creator, branding, maintenance, and release management |
 
 ## Responsibilities
 
