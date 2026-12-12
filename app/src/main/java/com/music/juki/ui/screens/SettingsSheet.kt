@@ -1956,7 +1956,7 @@ fun SettingsScreen(
                         textDecoration = TextDecoration.Underline,
                     ),
                 )
-                withLink(LinkAnnotation.Url("https://github.com/kitlnwza9999-hash/JUKI", linkStyles)) {
+                withLink(LinkAnnotation.Url("https://github.com/kitlnwza9999-hash/JUKI-MUSIC", linkStyles)) {
                     append("GitHub")
                 }
                 append("  ")

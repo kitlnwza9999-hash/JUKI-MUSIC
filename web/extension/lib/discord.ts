@@ -30,7 +30,7 @@ declare const __DISCORD_PRESENCE__: boolean;
 export const APPLICATION_ID = '1543679166967193620';
 const GATEWAY = 'wss://gateway.discord.gg/?v=9&encoding=json';
 const API = 'https://discord.com/api/v9';
-const PROJECT_URL = 'https://github.com/kitlnwza9999-hash/JUKI';
+const PROJECT_URL = 'https://github.com/kitlnwza9999-hash/JUKI-MUSIC';
 const DEFAULT_BUTTON_1 = 'Listen on YouTube Music';
 const DEFAULT_BUTTON_2 = 'Visit BitChord';
 const APP_NAME = 'BitChord';

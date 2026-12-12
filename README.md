@@ -11,9 +11,9 @@
 
 <br/>
 
-[![Latest release](https://img.shields.io/github/v/release/kitlnwza9999-hash/JUKI?style=for-the-badge&labelColor=0d1117)](https://github.com/kitlnwza9999-hash/JUKI/releases)
-[![License](https://img.shields.io/github/license/kitlnwza9999-hash/JUKI?style=for-the-badge&labelColor=0d1117)](https://github.com/kitlnwza9999-hash/JUKI/blob/main/LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/kitlnwza9999-hash/JUKI/total?style=for-the-badge&labelColor=0d1117)](https://github.com/kitlnwza9999-hash/JUKI/releases)
+[![Latest release](https://img.shields.io/github/v/release/kitlnwza9999-hash/JUKI-MUSIC?style=for-the-badge&labelColor=0d1117)](https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases)
+[![License](https://img.shields.io/github/license/kitlnwza9999-hash/JUKI-MUSIC?style=for-the-badge&labelColor=0d1117)](https://github.com/kitlnwza9999-hash/JUKI-MUSIC/blob/main/LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/kitlnwza9999-hash/JUKI-MUSIC/total?style=for-the-badge&labelColor=0d1117)](https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases)
 
 <br/>
 
@@ -85,9 +85,9 @@
 
 <h1><a id="download"></a>Download</h1>
 
-<a href="https://github.com/kitlnwza9999-hash/JUKI/releases" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/supported/android/cozy.svg" alt="Download for Android" height="55"/></a>
+<a href="https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/supported/android/cozy.svg" alt="Download for Android" height="55"/></a>
 
-Grab the latest signed APK from the [Releases](https://github.com/kitlnwza9999-hash/JUKI/releases) page. Sideloading requires enabling "Install unknown apps" for whichever app you download it with.
+Grab the latest signed APK from the [Releases](https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases) page. Sideloading requires enabling "Install unknown apps" for whichever app you download it with.
 
 
 </div>

@@ -266,7 +266,7 @@ class JukiApplication : Application(), SingletonImageLoader.Factory, Configurati
                     chain.request().newBuilder()
                         .header(
                             "User-Agent",
-                            "BitChord/${BuildConfig.VERSION_NAME} (Android; +https://github.com/kitlnwza9999-hash/JUKI)",
+                            "BitChord/${BuildConfig.VERSION_NAME} (Android; +https://github.com/kitlnwza9999-hash/JUKI-MUSIC)",
                         )
                         .build(),
                 )

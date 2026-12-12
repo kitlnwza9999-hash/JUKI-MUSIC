@@ -47,7 +47,7 @@ object AutomixModels {
      * disk they keep the plain names.
      */
     private const val RELEASE_URL =
-        "https://github.com/kitlnwza9999-hash/JUKI/releases/latest/download/model_"
+        "https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases/latest/download/model_"
 
     val BEAT = Model(
         BeatTracker.MODEL_ASSET,

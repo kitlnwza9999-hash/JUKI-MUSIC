@@ -54,7 +54,7 @@ object AppUpdateChecker {
     private const val CACHE_SUBDIR = "updates"
 
     private const val LATEST_RELEASE_URL =
-        "https://api.github.com/repos/kitlnwza9999-hash/JUKI/releases/latest"
+        "https://api.github.com/repos/kitlnwza9999-hash/JUKI-MUSIC/releases/latest"
 
     private val json = Json { ignoreUnknownKeys = true }
 

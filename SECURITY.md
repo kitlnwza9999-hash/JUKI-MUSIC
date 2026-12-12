@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-JUKI ships often, so only the latest release gets security fixes. If you're on an older build, update from the [Releases](https://github.com/kitlnwza9999-hash/JUKI/releases) page before reporting.
+JUKI ships often, so only the latest release gets security fixes. If you're on an older build, update from the [Releases](https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases) page before reporting.
 
 | Version | Supported |
 |---|---|
