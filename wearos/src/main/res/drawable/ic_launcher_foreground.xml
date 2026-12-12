@@ -1,5 +1,4 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/apk/res/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="1024"
@@ -7,52 +6,31 @@
     <group
         android:pivotX="512"
         android:pivotY="512"
-        android:scaleX="0.66"
-        android:scaleY="0.66">
-        <!-- Left short soundwave bar -->
-        <path android:pathData="M356,374 A32,32 0 0,1 420,374 L420,548 A32,32 0 0,1 356,548 Z">
-            <aapt:attr name="android:fillColor">
-                <gradient
-                    android:startX="356"
-                    android:startY="220"
-                    android:endX="668"
-                    android:endY="804"
-                    android:type="linear">
-                    <item android:color="#F2E6CE" android:offset="0.0" />
-                    <item android:color="#D6C29F" android:offset="0.55" />
-                    <item android:color="#B39B74" android:offset="1.0" />
-                </gradient>
-            </aapt:attr>
-        </path>
-        <!-- Middle soundwave bar -->
-        <path android:pathData="M480,300 A32,32 0 0,1 544,300 L544,606 A32,32 0 0,1 480,606 Z">
-            <aapt:attr name="android:fillColor">
-                <gradient
-                    android:startX="356"
-                    android:startY="220"
-                    android:endX="668"
-                    android:endY="804"
-                    android:type="linear">
-                    <item android:color="#F2E6CE" android:offset="0.0" />
-                    <item android:color="#D6C29F" android:offset="0.55" />
-                    <item android:color="#B39B74" android:offset="1.0" />
-                </gradient>
-            </aapt:attr>
-        </path>
-        <!-- Right tall bar curving into J hook -->
-        <path android:pathData="M604,224 A32,32 0 0,1 668,224 L668,612 A156,156 0 0,1 356,612 L420,612 A92,92 0 0,0 604,612 Z">
-            <aapt:attr name="android:fillColor">
-                <gradient
-                    android:startX="356"
-                    android:startY="220"
-                    android:endX="668"
-                    android:endY="804"
-                    android:type="linear">
-                    <item android:color="#F2E6CE" android:offset="0.0" />
-                    <item android:color="#D6C29F" android:offset="0.55" />
-                    <item android:color="#B39B74" android:offset="1.0" />
-                </gradient>
-            </aapt:attr>
-        </path>
+        android:scaleX="0.64"
+        android:scaleY="0.64">
+        <!-- Letter J -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M376,304 H456 V576 C456,660 398,716 324,716 C250,716 196,662 196,580 H276 C276,618 296,642 324,642 C354,642 376,618 376,574 Z" />
+        <!-- K vertical top stem -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M488,304 H568 V452 L488,404 Z" />
+        <!-- K vertical bottom stem -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M488,616 L568,568 V712 H488 Z" />
+        <!-- Play triangle integrated inside K -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M488,434 L610,510 L488,586 Z" />
+        <!-- K upper diagonal arm -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M716,304 H814 L656,506 L592,466 Z" />
+        <!-- K lower diagonal arm -->
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M656,514 L820,712 H720 L592,554 Z" />
     </group>
 </vector>

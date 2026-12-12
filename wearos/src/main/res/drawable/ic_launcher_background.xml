@@ -7,13 +7,14 @@
     <path android:pathData="M0,0h1024v1024h-1024z">
         <aapt:attr name="android:fillColor">
             <gradient
-                android:centerX="512"
-                android:centerY="480"
-                android:gradientRadius="620"
-                android:type="radial">
-                <item android:color="#222226" android:offset="0.0" />
-                <item android:color="#121215" android:offset="0.65" />
-                <item android:color="#0A0A0C" android:offset="1.0" />
+                android:startX="0"
+                android:startY="0"
+                android:endX="1024"
+                android:endY="1024"
+                android:type="linear">
+                <item android:color="#1758AF" android:offset="0.0" />
+                <item android:color="#7B48D8" android:offset="0.5" />
+                <item android:color="#D43BFF" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>

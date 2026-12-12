@@ -1,20 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="47%" r="62%">
-      <stop offset="0%" stop-color="#222226"/>
-      <stop offset="65%" stop-color="#121215"/>
-      <stop offset="100%" stop-color="#0A0A0C"/>
-    </radialGradient>
-    <linearGradient id="gold" x1="20%" y1="10%" x2="80%" y2="90%">
-      <stop offset="0%" stop-color="#F2E6CE"/>
-      <stop offset="55%" stop-color="#D6C29F"/>
-      <stop offset="100%" stop-color="#B39B74"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1758AF"/>
+      <stop offset="50%" stop-color="#7B48D8"/>
+      <stop offset="100%" stop-color="#D43BFF"/>
     </linearGradient>
   </defs>
   <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
-  <g fill="url(#gold)">
-    <rect x="356" y="342" width="64" height="238" rx="32"/>
-    <rect x="480" y="268" width="64" height="370" rx="32"/>
-    <path d="M604,224 A32,32 0 0,1 668,224 L668,612 A156,156 0 0,1 356,612 L420,612 A92,92 0 0,0 604,612 Z"/>
+  <g fill="#FFFFFF">
+    <path d="M376,304 H456 V576 C456,660 398,716 324,716 C250,716 196,662 196,580 H276 C276,618 296,642 324,642 C354,642 376,618 376,574 Z"/>
+    <path d="M488,304 H568 V452 L488,404 Z"/>
+    <path d="M488,616 L568,568 V712 H488 Z"/>
+    <path d="M488,434 L610,510 L488,586 Z"/>
+    <path d="M716,304 H814 L656,506 L592,466 Z"/>
+    <path d="M656,514 L820,712 H720 L592,554 Z"/>
   </g>
 </svg>
