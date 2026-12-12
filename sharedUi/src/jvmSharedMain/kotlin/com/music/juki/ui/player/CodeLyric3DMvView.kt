@@ -39,6 +39,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -505,12 +506,14 @@ internal fun CodeLyric3DMvView(
     Box(
         modifier = modifier
             .fillMaxSize()
+            .clipToBounds()
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onTapBackground,
             )
-            .padding(horizontal = 10.dp, vertical = 14.dp),
+            // Leave clear breathing room above the floating bottom lyrics buttons (34dp + gap)
+            .padding(start = 8.dp, end = 8.dp, top = 6.dp, bottom = 46.dp),
         contentAlignment = Alignment.Center,
     ) {
         // Floating luminous micro-spark dust behind/around the 3D IDE card
@@ -552,20 +555,11 @@ internal fun CodeLyric3DMvView(
             }
         }
 
-        // 3D-tilted One Dark OLED IDE Window with V2 Gimbal Banking + Macro Zoom
+        // Stationary One Dark OLED IDE Frame — keeps titlebar, ZOOM button & statusbar
+        // cleanly inside bounds so nothing ever overlaps player controls!
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .graphicsLayer {
-                    translationX = camShiftX
-                    translationY = camShiftY
-                    scaleX = camZoom
-                    scaleY = camZoom
-                    rotationX = camRotX
-                    rotationY = camRotY
-                    rotationZ = camRotZ
-                    cameraDistance = 12f * density
-                }
                 .clip(RoundedCornerShape(20.dp))
                 .background(IdeBg.copy(alpha = 0.92f))
                 .border(1.dp, IdeBorder, RoundedCornerShape(20.dp)),
@@ -621,12 +615,28 @@ internal fun CodeLyric3DMvView(
                 }
             }
 
+            // Clipped 3D Gimbal-Banking + Macro Zoom Code Viewport
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    .clipToBounds(),
+            ) {
             // Code Editor Body — lines appear one-by-one strictly synced to audio!
             if (visibleLines.isEmpty()) {
                 Box(
                     modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            translationX = camShiftX
+                            translationY = camShiftY
+                            scaleX = camZoom
+                            scaleY = camZoom
+                            rotationX = camRotX
+                            rotationY = camRotY
+                            rotationZ = camRotZ
+                            cameraDistance = 12f * density
+                        }
                         .padding(20.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
@@ -656,11 +666,20 @@ internal fun CodeLyric3DMvView(
             } else {
                 LazyColumn(
                     state = listState,
-                    contentPadding = PaddingValues(top = 24.dp, bottom = 120.dp, start = 10.dp, end = 14.dp),
+                    contentPadding = PaddingValues(top = 24.dp, bottom = 120.dp, start = 14.dp, end = 14.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     modifier = Modifier
-                        .weight(1f)
-                        .fillMaxWidth(),
+                        .fillMaxSize()
+                        .graphicsLayer {
+                            translationX = camShiftX
+                            translationY = camShiftY
+                            scaleX = camZoom
+                            scaleY = camZoom
+                            rotationX = camRotX
+                            rotationY = camRotY
+                            rotationZ = camRotZ
+                            cameraDistance = 12f * density
+                        },
                 ) {
                     itemsIndexed(
                         visibleLines,
@@ -730,6 +749,7 @@ internal fun CodeLyric3DMvView(
                         }
                     }
                 }
+            }
             }
 
             // IDE Footer Status Bar

@@ -4424,10 +4424,14 @@ fun NowPlayingScreen(
                                 label = "translateFade",
                             )
                             if (translateFade > 0.01f && !lyricPicker.picking) {
-                                Box(
+                                Row(
                                     modifier = Modifier
-                                        .align(Alignment.BottomStart)
+                                        .align(Alignment.BottomCenter)
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 4.dp, vertical = 2.dp)
                                         .graphicsLayer { alpha = translateFade },
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                    verticalAlignment = Alignment.CenterVertically,
                                 ) {
                                     RomanizationToggleButton(
                                         state = lyricsTranslation.romanizationState,
@@ -4435,23 +4439,11 @@ fun NowPlayingScreen(
                                         enabled = translateShown && !lyrics.isNullOrEmpty(),
                                         onClick = lyricsTranslation.toggleRomanization,
                                     )
-                                }
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.BottomCenter)
-                                        .graphicsLayer { alpha = translateFade },
-                                ) {
                                     CodeLyricMvToggleButton(
                                         active = codeLyricMvMode,
                                         enabled = translateShown && !lyrics.isNullOrEmpty(),
                                         onClick = { codeLyricMvMode = !codeLyricMvMode },
                                     )
-                                }
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.BottomEnd)
-                                        .graphicsLayer { alpha = translateFade },
-                                ) {
                                     TranslationToggleButton(
                                         state = lyricsTranslation.translationState,
                                         showingTranslation = lyricsTranslation.showingTranslation,
