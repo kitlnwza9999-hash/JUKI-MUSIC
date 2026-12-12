@@ -37,7 +37,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -346,18 +348,25 @@ internal fun CodeLyric3DMvView(
         label = "caretBlink",
     )
 
+    var zoomEnabled by remember { mutableStateOf(false) }
+
+    val cameraScale by animateFloatAsState(
+        targetValue = if (zoomEnabled) 1.22f else 1.0f,
+        animationSpec = tween(420),
+        label = "cameraScale",
+    )
     val rotX by animateFloatAsState(
-        targetValue = if (isPlaying) 6.5f + sin(phase) * 2.4f else 2.5f,
+        targetValue = if (isPlaying) (if (zoomEnabled) 10.5f else 6.5f) + sin(phase) * 2.4f else 2.5f,
         animationSpec = tween(600),
         label = "rotX",
     )
     val rotY by animateFloatAsState(
-        targetValue = if (isPlaying) cos(phase * 0.7f) * 5.2f else 0f,
+        targetValue = if (isPlaying) cos(phase * 0.7f) * (if (zoomEnabled) 7.5f else 5.2f) else 0f,
         animationSpec = tween(600),
         label = "rotY",
     )
     val rotZ by animateFloatAsState(
-        targetValue = if (isPlaying) sin(phase * 0.5f) * 1.1f else 0f,
+        targetValue = if (isPlaying) sin(phase * 0.5f) * (if (zoomEnabled) 1.8f else 1.1f) else 0f,
         animationSpec = tween(600),
         label = "rotZ",
     )
@@ -426,6 +435,8 @@ internal fun CodeLyric3DMvView(
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
+                    scaleX = cameraScale
+                    scaleY = cameraScale
                     rotationX = rotX
                     rotationY = rotY
                     rotationZ = rotZ
@@ -435,7 +446,7 @@ internal fun CodeLyric3DMvView(
                 .background(IdeBg.copy(alpha = 0.90f))
                 .border(1.dp, IdeBorder, RoundedCornerShape(20.dp)),
         ) {
-            // IDE Titlebar with macOS traffic lights + filename tab
+            // IDE Titlebar with macOS traffic lights + filename tab + interactive Zoom effect button
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -462,11 +473,22 @@ internal fun CodeLyric3DMvView(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(6.dp))
-                        .background(Brush.linearGradient(listOf(JukiBlue, JukiPurple)))
-                        .padding(horizontal = 7.dp, vertical = 2.dp),
+                        .background(
+                            if (zoomEnabled) {
+                                Brush.linearGradient(listOf(JukiBlue, JukiPurple))
+                            } else {
+                                Brush.linearGradient(listOf(Color(0x3394A3B8), Color(0x3394A3B8)))
+                            }
+                        )
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = { zoomEnabled = !zoomEnabled },
+                        )
+                        .padding(horizontal = 8.dp, vertical = 3.dp),
                 ) {
                     Text(
-                        text = "JUKI 3D",
+                        text = if (zoomEnabled) "ZOOM ON" else "ZOOM",
                         color = Color.White,
                         fontSize = 9.sp,
                         fontWeight = FontWeight.ExtraBold,
