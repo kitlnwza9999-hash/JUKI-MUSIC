@@ -13,7 +13,7 @@ import com.music.juki.playback.PlayerDeepLink
 import com.music.juki.playback.rememberMediaController
 import com.music.juki.playback.rememberPlayerState
 import com.music.juki.ui.MainViewModel
-import com.music.juki.ui.theme.BitChordTheme
+import com.music.juki.ui.theme.JukiTheme
 import com.music.juki.ui.tv.TvApp
 import com.music.juki.ui.tv.display.TvRefreshRateController
 import com.music.juki.ui.tv.theme.BitChordTvTheme
@@ -40,7 +40,7 @@ class TvActivity : ComponentActivity() {
             BitChordTvTheme {
                 // The phone's Material theme too, so the components shared with
                 // it (lyrics, mood sleeves) are set in SF Pro on its type scale.
-                BitChordTheme(darkTheme = true) {
+                JukiTheme(darkTheme = true) {
                     val mediaController = rememberMediaController()
                     val playerState = rememberPlayerState(mediaController)
 
