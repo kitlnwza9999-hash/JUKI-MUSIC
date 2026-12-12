@@ -85,9 +85,13 @@
 
 <h1><a id="download"></a>Download</h1>
 
-<a href="https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/supported/android/cozy.svg" alt="Download for Android" height="55"/></a>
+<a href="https://kitlnwza9999-hash.github.io/JUKI-MUSIC/" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Download_Page-JUKI_MUSIC-7b48d8?style=for-the-badge&logo=android&logoColor=white" alt="JUKI Mobile Download Page" height="44"/></a>
+&nbsp;
+<a href="https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/supported/android/cozy.svg" alt="Download for Android" height="44"/></a>
 
-Grab the latest signed APK from the [Releases](https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases) page. Sideloading requires enabling "Install unknown apps" for whichever app you download it with.
+<br/>
+
+Open the **[Mobile Download Page](https://kitlnwza9999-hash.github.io/JUKI-MUSIC/)** on your phone or grab the latest signed APK from [Releases](https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases). Sideloading requires enabling "Install unknown apps" for whichever app you download it with.
 
 
 </div>

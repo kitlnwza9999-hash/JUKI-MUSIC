@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>JUKI MUSIC — Download for Android | Created by KITLNWZA</title>
+  <meta name="description" content="Download JUKI MUSIC for Android — Aesthetic YouTube Music Client created by KITLNWZA." />
+  <meta name="theme-color" content="#090910" />
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07070c;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f6fa;
+      --muted: #9ea4b8;
+      --blue: #1758af;
+      --purple: #d43bff;
+      --grad: linear-gradient(135deg, #1758af 0%, #7b48d8 52%, #d43bff 100%);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(600px 420px at 15% -5%, rgba(23, 88, 175, 0.34), transparent 70%),
+        radial-gradient(560px 420px at 88% 8%, rgba(212, 59, 255, 0.25), transparent 70%),
+        radial-gradient(700px 500px at 50% 100%, rgba(123, 72, 216, 0.16), transparent 75%),
+        var(--bg);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Navbar */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(7, 7, 12, 0.72);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: 0.04em;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      box-shadow: 0 4px 16px rgba(123, 72, 216, 0.35);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-btn, .gh-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .lang-btn:hover, .gh-btn:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .lang-btn:active, .gh-btn:active { transform: scale(0.96); }
+
+    /* Container */
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 44px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0 36px;
+    }
+    .icon-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin-bottom: 24px;
+    }
+    .icon-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -14px;
+      border-radius: 34px;
+      background: var(--grad);
+      filter: blur(28px);
+      opacity: 0.55;
+      z-index: 0;
+    }
+    .icon-wrap img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border-radius: 26px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .creator-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(123, 72, 216, 0.15);
+      border: 1px solid rgba(212, 59, 255, 0.32);
+      color: #e9d7ff;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+    .creator-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d43bff;
+      box-shadow: 0 0 10px #d43bff;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 7vw, 3.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+      background: linear-gradient(180deg, #ffffff 30%, #cdd3ea 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      max-width: 540px;
+      color: var(--muted);
+      font-size: clamp(0.96rem, 2.6vw, 1.08rem);
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    /* Download Card */
+    .dl-box {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 17px 26px;
+      border-radius: 18px;
+      background: var(--grad);
+      color: #ffffff;
+      font-size: 1.04rem;
+      font-weight: 700;
+      box-shadow: 0 14px 36px rgba(123, 72, 216, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 42px rgba(212, 59, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      filter: brightness(1.06);
+    }
+    .btn-primary:active { transform: translateY(0) scale(0.98); }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px 14px;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+    .meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #dfe4f5;
+      font-weight: 600;
+    }
+
+    .all-files-toggle {
+      margin-top: 4px;
+      background: none;
+      border: none;
+      color: #b7a8ff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .all-files-toggle:hover { background: rgba(183, 168, 255, 0.1); }
+
+    .asset-list {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .asset-list.open { display: flex; }
+    .asset-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      font-size: 0.84rem;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .asset-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--border);
+    }
+    .asset-name {
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .asset-size {
+      color: var(--muted);
+      white-space: nowrap;
+      font-size: 0.78rem;
+    }
+
+    /* Section Headings */
+    .section {
+      margin-top: 52px;
+    }
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+
+    /* Install Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: var(--grad);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+    .step-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .step-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Features Grid */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .feat-card:hover {
+      border-color: rgba(212, 59, 255, 0.35);
+      transform: translateY(-2px);
+    }
+    .feat-icon {
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .feat-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .feat-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .footer-creator {
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .footer-links a:hover { color: #fff; }
+    details.upstream {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: rgba(158, 164, 184, 0.72);
+    }
+    details.upstream summary {
+      cursor: pointer;
+      list-style: none;
+    }
+    details.upstream summary::-webkit-details-marker { display: none; }
+    details.upstream p {
+      margin-top: 6px;
+      max-width: 520px;
+      line-height: 1.5;
+    }
+    details.upstream a { text-decoration: underline; }
+
+    @media (max-width: 760px) {
+      .steps, .features { grid-template-columns: 1fr; }
+      .wrap { padding: 30px 16px 52px; }
+      .icon-wrap { width: 96px; height: 96px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">
+        <img src="logo.png" alt="JUKI Logo" />
+        <span>JUKI MUSIC</span>
+      </a>
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch language">EN</button>
+        <a class="gh-btn" href="https://github.com/kitlnwza9999-hash/JUKI-MUSIC" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.11.79-.25.79-.56v-2c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="icon-wrap">
+        <img src="logo.png" alt="JUKI MUSIC Icon" />
+      </div>
+
+      <div class="creator-pill">
+        <span class="creator-dot"></span>
+        <span data-th="สร้างโดย KITLNWZA" data-en="Created by KITLNWZA">สร้างโดย KITLNWZA</span>
+      </div>
+
+      <h1>JUKI MUSIC</h1>
+      <p class="subtitle"
+         data-th="แอปฟังเพลงสำหรับมือถือ Android ดีไซน์สวย ลื่นไหล รองรับเสียง Lossless เนื้อเพลงซิงก์แบบคำต่อคำ และเล่นพื้นหลังได้อิสระ"
+         data-en="Aesthetic YouTube Music client for Android with lossless audio support, word-synced lyrics, gapless playback, and frosted-glass UI.">
+        แอปฟังเพลงสำหรับมือถือ Android ดีไซน์สวย ลื่นไหล รองรับเสียง Lossless เนื้อเพลงซิงก์แบบคำต่อคำ และเล่นพื้นหลังได้อิสระ
+      </p>
+
+      <div class="dl-box">
+        <a id="downloadBtn" class="btn-primary" href="https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span id="downloadBtnLabel" data-th="ดาวน์โหลด APK สำหรับ Android" data-en="Download APK for Android">ดาวน์โหลด APK สำหรับ Android</span>
+        </a>
+
+        <div class="meta-row">
+          <span class="meta-badge" id="versionBadge">Android 8.0+</span>
+          <span id="sizeBadge" data-th="ฟรี · Open Source (GPLv3)" data-en="Free · Open Source (GPLv3)">ฟรี · Open Source (GPLv3)</span>
+        </div>
+
+        <button class="all-files-toggle" id="allFilesBtn" type="button" style="display:none;"
+                data-th="เลือกไฟล์รุ่นอื่น (arm64 / TV / Wear OS) ▾"
+                data-en="Other builds (arm64 / TV / Wear OS) ▾">
+          เลือกไฟล์รุ่นอื่น (arm64 / TV / Wear OS) ▾
+        </button>
+
+        <div class="asset-list" id="assetList"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-th="วิธีติดตั้งบนมือถือ Android" data-en="How to Install on Android">วิธีติดตั้งบนมือถือ Android</h2>
+      <div class="steps">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <h3 data-th="ดาวน์โหลดไฟล์ APK" data-en="Download the APK">ดาวน์โหลดไฟล์ APK</h3>
+          <p data-th="กดปุ่มดาวน์โหลดด้านบนเพื่อบันทึกไฟล์ติดตั้ง JUKI (.apk) ลงในเครื่องของคุณ"
+             data-en="Tap the download button above to save the JUKI (.apk) installer to your phone.">
+            กดปุ่มดาวน์โหลดด้านบนเพื่อบันทึกไฟล์ติดตั้ง JUKI (.apk) ลงในเครื่องของคุณ
+          </p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <h3 data-th="อนุญาตติดตั้งแอป" data-en="Allow Unknown Apps">อนุญาตติดตั้งแอป</h3>
+          <p data-th="เปิดไฟล์ที่ดาวน์โหลด หากเครื่องถามให้กดอนุญาต “ติดตั้งแอปที่ไม่รู้จัก” สำหรับเบราว์เซอร์ที่ใช้"
+             data-en="Open the downloaded file and allow “Install unknown apps” for your browser if prompted.">
+            เปิดไฟล์ที่ดาวน์โหลด หากเครื่องถามให้กดอนุญาต “ติดตั้งแอปที่ไม่รู้จัก” สำหรับเบราว์เซอร์ที่ใช้
+          </p>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <h3 data-th="ติดตั้งและเริ่มฟังเพลง" data-en="Install & Enjoy">ติดตั้งและเริ่มฟังเพลง</h3>
+          <p data-th="กด “ติดตั้ง” รอสักครู่ แล้วเปิดแอป JUKI เพื่อฟังเพลงคุณภาพสูงได้ทันที"
+             data-en="Tap “Install”, wait a few seconds, and launch JUKI to start listening right away.">
+            กด “ติดตั้ง” รอสักครู่ แล้วเปิดแอป JUKI เพื่อฟังเพลงคุณภาพสูงได้ทันที
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title" data-th="จุดเด่นของ JUKI MUSIC" data-en="Why JUKI MUSIC">จุดเด่นของ JUKI MUSIC</h2>
+      <div class="features">
+        <div class="feat-card">
+          <span class="feat-icon">🎧</span>
+          <h3 data-th="เสียง Hi-Res Lossless" data-en="Hi-Res Lossless Audio">เสียง Hi-Res Lossless</h3>
+          <p data-th="รองรับ FLAC/ALAC พร้อมโหมด Bit-Perfect USB DAC สำหรับสายฟังเพลงจริงจัง"
+             data-en="FLAC/ALAC playback with bit-perfect USB DAC exclusive output.">
+            รองรับ FLAC/ALAC พร้อมโหมด Bit-Perfect USB DAC สำหรับสายฟังเพลงจริงจัง
+          </p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-icon">✨</span>
+          <h3 data-th="เนื้อเพลงซิงก์แบบคำต่อคำ" data-en="Word-Synced Lyrics">เนื้อเพลงซิงก์แบบคำต่อคำ</h3>
+          <p data-th="แอนิเมชันเนื้อเพลงลื่นไหลสไตล์พรีเมียม ดึงข้อมูลจากหลายแหล่งอัตโนมัติ"
+             data-en="Smooth syllable-level lyrics animation powered by multiple providers.">
+            แอนิเมชันเนื้อเพลงลื่นไหลสไตล์พรีเมียม ดึงข้อมูลจากหลายแหล่งอัตโนมัติ
+          </p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-icon">🌊</span>
+          <h3 data-th="Gapless & Crossfade" data-en="Gapless & Crossfade">Gapless & Crossfade</h3>
+          <p data-th="ต่อเพลงเนียนไร้รอยต่อ ปรับ Crossfade ได้ 0–12 วินาที พร้อมโหมด Automix"
+             data-en="True gapless playback, adjustable 0–12s crossfade, and DJ-style Automix.">
+            ต่อเพลงเนียนไร้รอยต่อ ปรับ Crossfade ได้ 0–12 วินาที พร้อมโหมด Automix
+          </p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-icon">📥</span>
+          <h3 data-th="ดาวน์โหลดฟังออฟไลน์" data-en="Offline Downloads">ดาวน์โหลดฟังออฟไลน์</h3>
+          <p data-th="บันทึกเพลงพร้อมปกและเมตาดาต้าเก็บไว้ฟังได้ทุกที่แม้ไม่มีอินเทอร์เน็ต"
+             data-en="Save tracks locally with embedded artwork and metadata for offline listening.">
+            บันทึกเพลงพร้อมปกและเมตาดาต้าเก็บไว้ฟังได้ทุกที่แม้ไม่มีอินเทอร์เน็ต
+          </p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-icon">🎨</span>
+          <h3 data-th="ดีไซน์กระจกฝ้า & ธีมตามปก" data-en="Dynamic Frosted-Glass UI">ดีไซน์กระจกฝ้า & ธีมตามปก</h3>
+          <p data-th="Material 3 ปรับโทนสีอัตโนมัติตามปกอัลบั้ม สวยสบายตาทั้งกลางวันและกลางคืน"
+             data-en="Artwork-driven Material 3 palette with translucent frosted-glass controls.">
+            Material 3 ปรับโทนสีอัตโนมัติตามปกอัลบั้ม สวยสบายตาทั้งกลางวันและกลางคืน
+          </p>
+        </div>
+        <div class="feat-card">
+          <span class="feat-icon">🔓</span>
+          <h3 data-th="Open Source 100%" data-en="100% Open Source">Open Source 100%</h3>
+          <p data-th="เปิดซอร์สโค้ดโปร่งใสภายใต้ GPLv3 ตรวจสอบได้และใช้งานฟรีตลอดไป"
+             data-en="Transparent GPLv3 open-source code, completely free to use and audit.">
+            เปิดซอร์สโค้ดโปร่งใสภายใต้ GPLv3 ตรวจสอบได้และใช้งานฟรีตลอดไป
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-creator">JUKI MUSIC — Created by <a href="https://github.com/kitlnwza9999-hash" target="_blank" rel="noopener noreferrer">KITLNWZA</a></div>
+      <div class="footer-links">
+        <a href="https://github.com/kitlnwza9999-hash/JUKI-MUSIC" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/kitlnwza9999-hash/JUKI-MUSIC/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/kitlnwza9999-hash/JUKI-MUSIC/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GPLv3 License</a>
+      </div>
+      <details class="upstream">
+        <summary>Open Source Upstream Attribution (GPLv3)</summary>
+        <p>
+          JUKI MUSIC is a modified open-source derivative based on
+          <a href="https://github.com/kushagrasinghx/BitChord" target="_blank" rel="noopener noreferrer">BitChord</a>
+          by <a href="https://github.com/kushagrasinghx" target="_blank" rel="noopener noreferrer">@kushagrasinghx</a>
+          and contributors, redistributed under GNU GPLv3.
+        </p>
+      </details>
+    </footer>
+  </main>
+
+  <script>
+    const REPO = 'kitlnwza9999-hash/JUKI-MUSIC';
+    let lang = 'th';
+
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.getElementById('langToggle').textContent = lang === 'th' ? 'EN' : 'TH';
+      document.querySelectorAll('[data-th]').forEach(el => {
+        el.textContent = el.getAttribute(lang === 'th' ? 'data-th' : 'data-en');
+      });
+    }
+
+    document.getElementById('langToggle').addEventListener('click', () => {
+      lang = lang === 'th' ? 'en' : 'th';
+      applyLang();
+    });
+
+    const allFilesBtn = document.getElementById('allFilesBtn');
+    const assetList = document.getElementById('assetList');
+    allFilesBtn.addEventListener('click', () => {
+      assetList.classList.toggle('open');
+    });
+
+    function fmtSize(bytes) {
+      if (!bytes) return '';
+      const mb = bytes / (1024 * 1024);
+      return mb.toFixed(1) + ' MB';
+    }
+
+    async function loadLatestRelease() {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+          headers: { 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) return;
+        const rel = await res.json();
+        const apks = (rel.assets || []).filter(a => a.name.toLowerCase().endsWith('.apk'));
+        if (!apks.length) return;
+
+        // Prefer phone universal or arm64-v8a APK (exclude TV & Wear)
+        const phoneApks = apks.filter(a => !/tv|wear/i.test(a.name));
+        const primary =
+          phoneApks.find(a => /universal/i.test(a.name)) ||
+          phoneApks.find(a => /arm64-v8a/i.test(a.name)) ||
+          phoneApks[0] ||
+          apks[0];
+
+        const btn = document.getElementById('downloadBtn');
+        btn.href = primary.browser_download_url;
+
+        const ver = rel.tag_name || 'Latest';
+        document.getElementById('versionBadge').textContent = `${ver} · Android 8.0+`;
+        document.getElementById('sizeBadge').textContent = `${fmtSize(primary.size)} · ${primary.name}`;
+
+        if (apks.length > 1) {
+          allFilesBtn.style.display = 'inline-block';
+          assetList.innerHTML = apks.map(a => `
+            <a class="asset-item" href="${a.browser_download_url}" target="_blank" rel="noopener noreferrer">
+              <span class="asset-name">${a.name}</span>
+              <span class="asset-size">${fmtSize(a.size)}</span>
+            </a>
+          `).join('');
+        }
+      } catch (_) {
+        // Fallback stays pointed at GitHub Releases page
+      }
+    }
+
+    loadLatestRelease();
+  </script>
+</body>
+</html>
