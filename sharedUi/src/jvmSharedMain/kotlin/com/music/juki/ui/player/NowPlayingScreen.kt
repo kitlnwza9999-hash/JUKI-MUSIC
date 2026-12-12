@@ -1218,6 +1218,7 @@ fun NowPlayingScreen(
     var lyricsControlsOpen by remember {
         mutableStateOf(restoredPlayerScreen == LastPlayerScreen.LYRICS)
     }
+    var codeLyricMvMode by remember { mutableStateOf(false) }
     var queueControlsOpen by remember { mutableStateOf(true) }
     var queuePaneMounted by remember { mutableStateOf(false) }
     LaunchedEffect(queueSelection.active) {
@@ -2637,12 +2638,22 @@ fun NowPlayingScreen(
                                 )
                             },
                             translationToggle = {
-                                TranslationToggleButton(
-                                    state = lyricsTranslation.translationState,
-                                    showingTranslation = lyricsTranslation.showingTranslation,
-                                    enabled = !lyrics.isNullOrEmpty(),
-                                    onClick = lyricsTranslation.toggleTranslation,
-                                )
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    CodeLyricMvToggleButton(
+                                        active = codeLyricMvMode,
+                                        enabled = !lyrics.isNullOrEmpty(),
+                                        onClick = { codeLyricMvMode = !codeLyricMvMode },
+                                    )
+                                    TranslationToggleButton(
+                                        state = lyricsTranslation.translationState,
+                                        showingTranslation = lyricsTranslation.showingTranslation,
+                                        enabled = !lyrics.isNullOrEmpty(),
+                                        onClick = lyricsTranslation.toggleTranslation,
+                                    )
+                                }
                             },
                         ) { panelModifier ->
                             LyricsTranslationMotion(
@@ -2650,32 +2661,45 @@ fun NowPlayingScreen(
                                 reduceMotion = lyricsTranslation.reduceMotion,
                                 modifier = panelModifier,
                             ) { particleProgress ->
-                                // [controlsOpen] is a constant `true`: that flag
-                                // exists because the portrait player hides its
-                                // transport behind the lyrics and needs a tap to
-                                // bring it back. Here there is nothing hidden for
-                                // a tap to reveal, and leaving the reveal gesture
-                                // armed would only eat taps meant for the lines.
-                                LyricsPanel(
-                                    lines = lyrics.orEmpty(),
-                                    subLines = lyricsTranslation.subLines,
-                                    trackKey = song.videoId,
-                                    playhead = lyricsPlayhead,
-                                    looking = !lyricsUnavailable,
-                                    isPlaying = isPlaying && position.advancing,
-                                    onSeekToLine = seekToLyric,
-                                    controlsOpen = true,
-                                    onRevealControls = {},
-                                    onHideControls = {},
-                                    translationProgress = particleProgress,
-                                    canPick = lyricsShareEnabled,
-                                    picking = lyricPicker.picking,
-                                    picked = lyricPicker.picks,
-                                    onPickLine = lyricPicker.pick,
-                                    onTogglePick = lyricPicker.toggle,
-                                    centerFocus = true,
-                                    modifier = Modifier.fillMaxSize(),
-                                )
+                                if (codeLyricMvMode && !lyrics.isNullOrEmpty()) {
+                                    CodeLyric3DMvView(
+                                        lines = lyrics.orEmpty(),
+                                        songTitle = song.title,
+                                        trackKey = song.videoId,
+                                        playhead = lyricsPlayhead,
+                                        isPlaying = isPlaying && position.advancing,
+                                        active = true,
+                                        onSeekToLine = seekToLyric,
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                                } else {
+                                    // [controlsOpen] is a constant `true`: that flag
+                                    // exists because the portrait player hides its
+                                    // transport behind the lyrics and needs a tap to
+                                    // bring it back. Here there is nothing hidden for
+                                    // a tap to reveal, and leaving the reveal gesture
+                                    // armed would only eat taps meant for the lines.
+                                    LyricsPanel(
+                                        lines = lyrics.orEmpty(),
+                                        subLines = lyricsTranslation.subLines,
+                                        trackKey = song.videoId,
+                                        playhead = lyricsPlayhead,
+                                        looking = !lyricsUnavailable,
+                                        isPlaying = isPlaying && position.advancing,
+                                        onSeekToLine = seekToLyric,
+                                        controlsOpen = true,
+                                        onRevealControls = {},
+                                        onHideControls = {},
+                                        translationProgress = particleProgress,
+                                        canPick = lyricsShareEnabled,
+                                        picking = lyricPicker.picking,
+                                        picked = lyricPicker.picks,
+                                        onPickLine = lyricPicker.pick,
+                                        onTogglePick = lyricPicker.toggle,
+                                        centerFocus = true,
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                                }
                             }
                         }
                     },
@@ -4343,27 +4367,41 @@ fun NowPlayingScreen(
                                         // under it and not just the backdrop.
                                         .then(if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = 1f) else Modifier),
                                 ) { particleProgress ->
-                                    LyricsPanel(
-                                        lines = lyrics.orEmpty(),
-                                        subLines = lyricsTranslation.subLines,
-                                        trackKey = song.videoId,
-                                        playhead = lyricsPlayhead,
-                                        looking = !lyricsUnavailable,
-                                        isPlaying = isPlaying && position.advancing,
-                                        active = lyricsPanelVisible,
-                                        onSeekToLine = seekToLyric,
-                                        controlsOpen = lyricsControlsOpen,
-                                        onRevealControls = { lyricsControlsOpen = true },
-                                        onHideControls = { lyricsControlsOpen = false },
-                                        translationProgress = particleProgress,
-                                        onScrollingChange = { lyricsScrolling = it },
-                                        canPick = lyricsShareEnabled,
-                                        picking = lyricPicker.picking,
-                                        picked = lyricPicker.picks,
-                                        onPickLine = lyricPicker.pick,
-                                        onTogglePick = lyricPicker.toggle,
-                                        modifier = Modifier.fillMaxSize(),
-                                    )
+                                    if (codeLyricMvMode && !lyrics.isNullOrEmpty()) {
+                                        CodeLyric3DMvView(
+                                            lines = lyrics.orEmpty(),
+                                            songTitle = song.title,
+                                            trackKey = song.videoId,
+                                            playhead = lyricsPlayhead,
+                                            isPlaying = isPlaying && position.advancing,
+                                            active = lyricsPanelVisible,
+                                            onSeekToLine = seekToLyric,
+                                            onTapBackground = { lyricsControlsOpen = !lyricsControlsOpen },
+                                            modifier = Modifier.fillMaxSize(),
+                                        )
+                                    } else {
+                                        LyricsPanel(
+                                            lines = lyrics.orEmpty(),
+                                            subLines = lyricsTranslation.subLines,
+                                            trackKey = song.videoId,
+                                            playhead = lyricsPlayhead,
+                                            looking = !lyricsUnavailable,
+                                            isPlaying = isPlaying && position.advancing,
+                                            active = lyricsPanelVisible,
+                                            onSeekToLine = seekToLyric,
+                                            controlsOpen = lyricsControlsOpen,
+                                            onRevealControls = { lyricsControlsOpen = true },
+                                            onHideControls = { lyricsControlsOpen = false },
+                                            translationProgress = particleProgress,
+                                            onScrollingChange = { lyricsScrolling = it },
+                                            canPick = lyricsShareEnabled,
+                                            picking = lyricPicker.picking,
+                                            picked = lyricPicker.picks,
+                                            onPickLine = lyricPicker.pick,
+                                            onTogglePick = lyricPicker.toggle,
+                                            modifier = Modifier.fillMaxSize(),
+                                        )
+                                    }
                                 }
 
                             // Floated over the foot of the lyrics rather than placed in
@@ -4395,6 +4433,17 @@ fun NowPlayingScreen(
                                         showingRomanization = lyricsTranslation.showingRomanization,
                                         enabled = translateShown && !lyrics.isNullOrEmpty(),
                                         onClick = lyricsTranslation.toggleRomanization,
+                                    )
+                                }
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.BottomCenter)
+                                        .graphicsLayer { alpha = translateFade },
+                                ) {
+                                    CodeLyricMvToggleButton(
+                                        active = codeLyricMvMode,
+                                        enabled = translateShown && !lyrics.isNullOrEmpty(),
+                                        onClick = { codeLyricMvMode = !codeLyricMvMode },
                                     )
                                 }
                                 Box(
